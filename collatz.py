@@ -31,3 +31,16 @@ def syracuse_max(n: int) -> int:
             maximum = value
 
     return maximum
+
+
+if __name__ == "__main__":
+    print("Пример из задания:")
+    print("n = 3")
+    print("syracuse_sequence(3) =", syracuse_sequence(3))
+    print("syracuse_max(3) =", syracuse_max(3))
+
+    print("\nСвои примеры:")
+    for n in (6, 7):
+        print(f"\nn = {n}")
+        print("syracuse_sequence =", syracuse_sequence(n))
+        print("syracuse_max =", syracuse_max(n))
