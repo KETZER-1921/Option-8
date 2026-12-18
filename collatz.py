@@ -19,3 +19,15 @@ def syracuse_sequence(n: int) -> List[int]:
         sequence.append(current)
 
     return sequence
+
+
+def syracuse_max(n: int) -> int:
+    """Находит максимум в сиракузской последовательности без max()."""
+    sequence = syracuse_sequence(n)
+
+    maximum = sequence[0]
+    for value in sequence[1:]:
+        if value > maximum:
+            maximum = value
+
+    return maximum
