@@ -33,14 +33,53 @@ def syracuse_max(n: int) -> int:
     return maximum
 
 
-if __name__ == "__main__":
-    print("Пример из задания:")
-    print("n = 3")
-    print("syracuse_sequence(3) =", syracuse_sequence(3))
-    print("syracuse_max(3) =", syracuse_max(3))
+def read_positive_int(prompt: str) -> int:
+    """Читает положительное целое число с клавиатуры."""
+    while True:
+        raw = input(prompt).strip()
+        try:
+            value = int(raw)
+        except ValueError:
+            print("Ошибка: введите целое число.")
+            continue
+        if value <= 0:
+            print("Ошибка: число должно быть положительным.")
+            continue
+        return value
 
-    print("\nСвои примеры:")
-    for n in (6, 7):
-        print(f"\nn = {n}")
-        print("syracuse_sequence =", syracuse_sequence(n))
-        print("syracuse_max =", syracuse_max(n))
+
+def print_menu() -> None:
+    """Выводит меню программы."""
+    print("\nМеню:")
+    print("1 - Пример из задания (N = 3)")
+    print("2 - Ввести своё N")
+    print("0 - Выход")
+
+
+def main() -> None:
+    """Запускает интерактивный режим программы."""
+    while True:
+        print_menu()
+        choice = input("Выберите пункт меню: ").strip()
+        if choice == "0":
+            print("Программа завершена.")
+            break
+        if choice == "1":
+            n = 3
+        elif choice == "2":
+            n = read_positive_int("Введите N: ")
+        else:
+            print("Ошибка: выберите 0, 1 или 2.")
+            continue
+        try:
+            seq = syracuse_sequence(n)
+            maximum = syracuse_max(n)
+        except (ValueError, TypeError) as error:
+            print(f"Ошибка: {error}")
+            continue
+        print(f"syracuse_sequence({n}) = {seq}")
+        print(f"syracuse_max({n}) = {maximum}")
+
+
+if __name__ == "__main__":
+    main()
